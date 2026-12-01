@@ -12,49 +12,11 @@ An opinionated companion for teams adopting Microsoft Fabric. Contains best prac
 - **Platform, security, governance, and COE teams** setting standards for tenant administration, Purview integration, lifecycle management, capacity, quota, and cost governance
 - **Customer-facing architects, consultants, and partners** applying reusable Fabric guidance to customer requirements
 
-## Prerequisites
+## Getting started
 
-| Requirement | Details |
-|-------------|---------|
-| **Microsoft Fabric access** | A Fabric workspace (trial or paid). [Start a free trial](https://learn.microsoft.com/en-us/fabric/get-started/fabric-trial) |
-| **GitHub account** | For Copilot and contributing. No account is needed to browse or clone this public repo. |
-| **VS Code** (recommended) | With [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/copilot/overview) for agent mode |
-| **GitHub Copilot access** | [Free tier](https://github.com/features/copilot/plans), Pro, Business, or Enterprise |
+Browse the guidance online without installing tools or signing in. To use the repo locally or run an AI-assisted review, follow the step-by-step [Getting Started guide](GETTING_STARTED.md). Copilot is optional, and a Fabric workspace is only needed to validate recommendations in a live tenant.
 
-### Optional (for enhanced experience)
-
-| Tool | Purpose |
-|------|---------|
-| **GitHub Copilot CLI** | Use agents and skills from the terminal. [Install guide](https://docs.github.com/en/copilot/how-tos/copilot-cli) |
-| **Power BI Desktop** | To explore Direct Lake and semantic model patterns locally |
-| **Azure subscription** | If deploying Fabric capacity (F SKU) rather than using trial |
-
-> **No coding required.** This repo is documentation and AI-powered review tools. You don't need to install Python, Node.js, or any SDKs to use it.
-
-## Quick start
-
-```bash
-# 1. Clone the repo
-git clone https://github.com/jbarry15/fabric-architecture-companion-public.git
-cd fabric-architecture-companion-public
-
-# 2. Open in VS Code and start the configured MCP server if prompted
-code .
-
-# 3. Start Copilot agent mode (Ctrl+Shift+I) and ask:
-#    "Review my architecture against the patterns comparison"
-#    "What anti-patterns should I watch for with Direct Lake?"
-#    "Run the architecture checklist on my design"
-```
-
-For Copilot CLI users:
-```bash
-# Run inside GitHub Copilot CLI (one-time setup)
-/plugin install microsoftdocs/mcp
-
-# Then ask questions in the repo context
-# Copilot will use the agents, skills, and MCP tools automatically
-```
+> **No coding required.** This repo is documentation and AI-assisted review guidance. You don't need to install Python, Node.js, or an SDK to browse or review a design.
 
 ## How to use this repo
 
