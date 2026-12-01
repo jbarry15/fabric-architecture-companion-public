@@ -49,9 +49,8 @@ code .
 
 For Copilot CLI users:
 ```bash
-# Run these commands inside GitHub Copilot CLI (one-time setup)
-/plugin marketplace add microsoftdocs/mcp
-/plugin install microsoft-docs@microsoft-docs-marketplace
+# Run inside GitHub Copilot CLI (one-time setup)
+/plugin install microsoftdocs/mcp
 
 # Then ask questions in the repo context
 # Copilot will use the agents, skills, and MCP tools automatically
