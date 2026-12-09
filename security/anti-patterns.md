@@ -100,17 +100,17 @@ Not applying Microsoft Purview sensitivity labels to Fabric items, or applying t
 
 ### Why It's Dangerous
 
-- No downstream protection — DLP policies can't act on unlabeled content
-- Labels propagate automatically in Fabric; missing source labels means downstream items are unprotected
-- Compliance teams have no visibility into data classification
-- Export controls and watermarking don't activate without labels
+- Label-based DLP conditions and applicable export protections can't rely on a missing label. DLP can also detect supported sensitive information types without a label.
+- Missing or inconsistent labels leave classification gaps that automatic inheritance might not fill.
+- Compliance teams have less reliable visibility into data classification.
 
 ### ✅ Correct Approach
 
-- Enable **mandatory labeling** in the Fabric tenant settings
-- Define a default label (e.g., "General") so nothing goes unlabeled
+- Configure [mandatory labeling](https://learn.microsoft.com/en-us/fabric/governance/mandatory-label-policy) in sensitivity label policies where appropriate; validate exceptions such as service principals and APIs.
+- Consider a default label (e.g., "General"), and monitor for unlabeled or incorrectly classified items.
 - Train data creators on proper classification at ingestion time
-- Automate label inheritance from source data systems where possible
+- Configure and verify [label inheritance](https://learn.microsoft.com/en-us/fabric/governance/service-security-sensitivity-label-inheritance-upon-update) on supported paths. Existing downstream items require the appropriate automatic setting or user consent; manually applied labels aren't overwritten, and inheritance is limited to 80 downstream items.
+- Configure and test [DLP policies](https://learn.microsoft.com/en-us/fabric/governance/data-loss-prevention-configure) for supported items, conditions, actions, and licensing.
 
 ---
 

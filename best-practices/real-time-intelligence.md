@@ -86,9 +86,10 @@ Replace the example table and columns with your own schema, and compare performa
 ### OneLake availability
 - ✅ **Turn on OneLake availability** for KQL data that BI or other engines need, so Power BI uses **Direct Lake** on the Delta copy — no import, no DirectQuery.
 - ✅ **Align retention expectations**: the KQL retention policy also governs the OneLake copy; data removed at end of retention is removed from OneLake too.
-- ✅ **Plan for adaptive batching latency**: Eventhouse batches writes to OneLake for file health. The default delay can be up to 3 hours or until files are sufficiently sized; lowering it toward the 5-minute minimum improves freshness but can create many small files.
+- ✅ **Plan for near-real-time availability**: Eventhouse makes newly ingested data available in OneLake in near real time and continuously compacts small Parquet files. Measure end-to-end freshness for your consumers rather than assuming a fixed latency.
+- ⚠️ **Review older configurations**: Some previously enabled databases or tables may still use delayed batching. Microsoft documents turning OneLake availability off and back on to switch; this soft-deletes the OneLake copy and triggers a historical backfill, so assess the impact before changing it.
 - ⚠️ **Know the constraints while enabled**: you can't rename tables, alter column types (add/drop is OK), apply row-level security, or delete/truncate/purge. Finalize schema and RLS strategy first.
-- ⚠️ **Remember the OneLake copy is read-only**: if you tune latency too aggressively and create small files, you can't optimize those Delta files after creation.
+- ⚠️ **Respect layout ownership**: Eventhouse manages its OneLake Delta representation; don't schedule Lakehouse compaction against that copy.
 
 ### Actions & governance
 - ✅ **Use Activator for event-driven actions** (alerts, pipelines, Power Automate) instead of polling dashboards.

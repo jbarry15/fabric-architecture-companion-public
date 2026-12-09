@@ -24,7 +24,9 @@ Never running or enabling table maintenance on Delta tables, allowing unbounded 
 
 ## What to do instead
 
-### Regular maintenance schedule
+### Regular maintenance schedule for supported Lakehouse tables
+
+Check the writer and destination first: Dataflow Gen2 incremental-refresh Lakehouse destinations don't support `OPTIMIZE` or `REORG TABLE`. Warehouse and Eventhouse manage their own layouts.
 
 | Operation | Frequency | Purpose |
 |-----------|-----------|---------|
@@ -72,4 +74,5 @@ for table in tables_to_maintain:
 - [Direct Lake best practices](../best-practices/direct-lake.md)
 - [Delta table optimization](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-table-maintenance)
 - [Cross-workload table maintenance](https://learn.microsoft.com/en-us/fabric/fundamentals/table-maintenance-optimization)
+- [Dataflow Gen2 incremental refresh limitations](https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-incremental-refresh#lakehouse-support-comes-with-additional-caveats)
 - [Lakehouse Maintenance activity](https://learn.microsoft.com/en-us/fabric/data-factory/lakehouse-maintenance-activity)

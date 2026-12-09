@@ -179,8 +179,8 @@ Enable in: **Workspace Settings → OneLake → Cache → On**
 
 ## Storage tiers and lifecycle management
 
-- OneLake supports **storage tiers** for cost optimization (hot vs. cool/archive)
-- Configure **lifecycle management policies** to automatically move or delete data based on age
+- OneLake supports **hot, cool, and cold storage tiers**; account for retrieval charges and minimum retention periods when selecting a tier
+- Configure **lifecycle management policies** to move eligible files between supported tiers based on creation, modification, or access time; these policies don't delete data
 - Use **OneLake diagnostics** to monitor storage consumption and access patterns
 - Track item sizes with the `Get-OneLakeItemSize` API
 

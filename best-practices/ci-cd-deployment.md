@@ -73,6 +73,8 @@ Use deployment plans (preview) when a Fabric deployment needs explicit item orde
 
 Deployment plans are workspace items and should be committed with the items they reference. They are attached to a deployment operation; they are not standalone schedulers.
 
+If an item or action fails, the operation stops without rolling back completed work. Plan for partial deployments, recovery, and validation before retrying. Check the [deployment plan limitations](https://learn.microsoft.com/en-us/fabric/cicd/deployment-plan/deployment-plan-overview#if-an-operation-fails), including supported actions and tools.
+
 ### 5. Automation and infrastructure as code
 
 Use the Fabric REST APIs as the foundation for repeatable item, workspace, capacity, access, and job operations. Layer the [Fabric CLI](https://learn.microsoft.com/en-us/rest/api/fabric/articles/fabric-command-line-interface) into GitHub Actions or Azure DevOps for scriptable Git sync and deployment flows, and use the [Terraform provider for Fabric](https://registry.terraform.io/providers/microsoft/fabric/latest/docs) and [`fabric-cicd`](https://microsoft.github.io/fabric-cicd/) where teams need infrastructure-as-code or repository-driven deployments beyond the native UI.
@@ -91,7 +93,7 @@ Use the Fabric REST APIs as the foundation for repeatable item, workspace, capac
 
 > Unsupported items in a connected workspace are ignored (not deleted) — they just can't be committed or synced.
 >
-> [Git integration support](https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration#supported-items) varies by item. Warehouse Git integration versions schema definitions, not table data, and [does not support versioning SQL analytics endpoints](https://learn.microsoft.com/en-us/fabric/data-warehouse/git-integration). Check deployment-pipeline support separately.
+> [Git integration support](https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration#supported-items) varies by item. Warehouse Git integration versions schema definitions, not table data, and [does not support versioning SQL analytics endpoints](https://learn.microsoft.com/en-us/fabric/data-warehouse/git-integration). Check [deployment-pipeline support](https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines#supported-items) separately, and document alternative versioning and release controls for unsupported items.
 
 ## Best practices
 

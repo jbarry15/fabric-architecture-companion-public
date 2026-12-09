@@ -16,7 +16,7 @@ When answering architecture questions or reviewing designs, apply these principl
 6. **Delta for managed tables** — Use Delta for conformed and serving tables; preserve raw/source formats when fidelity or no-copy access requires it.
 7. **Governance by layer** — Each Medallion layer has clear ownership, lineage, and access policies.
 8. **Domain-driven organization** — Plan workspaces and domains around business units or product lines, not tools.
-9. **Lifecycle management** — Git integration + deployment pipelines for all artifacts (Dev → Test → Prod).
+9. **Lifecycle management** — Use Git integration and deployment pipelines for supported items (Dev → Test → Prod); provide alternative versioning and deployment controls where support is unavailable.
 
 ## Guidance and source policy
 

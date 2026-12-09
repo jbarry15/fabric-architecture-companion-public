@@ -231,15 +231,15 @@ Common mistakes when building Fabric Data Agents that consume Fabric data.
 ### What it looks like
 - Upstream tables get new rows, but the ontology graph is never refreshed
 - Agents answer using out-of-date entity instances
-- No defined refresh cadence for the ontology item
+- No defined refresh cadence for the materialized graph
 
 ### Why it's a problem
-- The ontology graph does **not** auto-reflect upstream changes — a manual refresh is required
+- A materialized graph needs a manual or scheduled refresh to load upstream row changes; some other ontology experiences query their bound sources without the graph
 - Agents confidently return stale or incomplete results
 - Erodes trust in an otherwise governed layer
 
 ### What to do instead
-✅ Establish a **refresh cadence** aligned to how fast source data changes, and refresh the graph model before agents rely on it for time-sensitive questions.
+✅ When using a materialized graph, establish a **manual or scheduled refresh cadence** aligned to source changes, and validate freshness for each agent's query path.
 
 ---
 
