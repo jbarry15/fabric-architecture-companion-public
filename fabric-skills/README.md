@@ -24,6 +24,8 @@ Use the `microsoft/skills-for-fabric` repo as the canonical source for the lates
 
 > The former persona bundles `fabric-authoring`, `fabric-consumption`, and `fabric-operations` are retired. Existing installs can continue updating through their deprecated aliases, but new installs should use `fabric-skills`.
 
+The [Microsoft Learn installation article](https://learn.microsoft.com/en-us/fabric/fundamentals/skills-for-fabric-install) still lists the former persona bundles and plugin filtering. For the current marketplace contents and installation behavior, check the [upstream README](https://github.com/microsoft/skills-for-fabric#install-with-github-copilot-cli) and the [Copilot CLI plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference).
+
 ## Install with GitHub Copilot CLI
 
 Add the public marketplace:
@@ -73,7 +75,17 @@ GitHub Copilot CLI can auto-update the Fabric marketplace when `autoUpdate` is e
 }
 ```
 
-Auto-update is handled by the agent host, not by a skill in the repo. It should be configured only in personal or managed settings, not as committed project configuration.
+Auto-update is handled by the agent host, not by a skill in the repo. For Copilot CLI, the [plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference#copilot-plugin-update-options) describes user and managed settings; repository-level auto-update settings are ignored. It runs at session start in a trusted working directory and is skipped by default in CI. Managed settings can override a same-named personal marketplace entry.
+
+## Install an individual skill
+
+The upstream project also supports selecting an individual skill with [Agent Package Manager (APM)](https://github.com/microsoft/skills-for-fabric#install-a-single-skill-apm). Install the repository package and select a skill by its upstream folder name; do not install the skill path directly, because shared references need the package context. For example, after installing APM:
+
+```bash
+apm install microsoft/skills-for-fabric --skill sqldw-cli --target copilot --only apm
+```
+
+`--only apm` avoids registering the package's MCP servers. The package still materializes shared files under `apm_modules/` and deploys its agents; review those artifacts and permissions before use. For MCP registration and Copilot CLI versus VS Code scope, follow the upstream setup guidance.
 
 ## When to use which bundle
 

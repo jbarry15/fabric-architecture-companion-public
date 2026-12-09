@@ -60,6 +60,29 @@ RTI is a first-class citizen of OneLake, not a side silo:
 - ✅ **Use [update policies](https://learn.microsoft.com/en-us/kusto/management/update-policy)** to shape/enrich data at ingestion, and **[materialized views](https://learn.microsoft.com/en-us/fabric/real-time-intelligence/materialized-view)** for pre-aggregated hot queries.
 - ✅ **Prefer native KQL** for time-series and log analytics; use the T-SQL endpoint for interoperability, not as the primary path.
 
+### KQL query performance
+- ✅ **Reduce data early** — query only the tables you need, filter on `datetime` columns close to the source, and apply selective predicates before expensive parsing, joins, or aggregations. Limit results or use `count` when exploring unfamiliar data.
+- ✅ **Match string operators to the question** — use `has` for whole terms instead of `contains` for substring searches, and prefer case-sensitive comparisons when they preserve the required semantics. Search a specific column rather than all columns.
+- ✅ **Shape frequently queried data at ingestion** — use `datetime` columns rather than converting Unix timestamps on every query. Consider an update policy to extract commonly used dynamic fields when queries repeatedly parse them at scale.
+- ✅ **Choose join strategies for the data** — reduce both sides first; consider `in` for single-column membership filters, broadcast for a small left side, `lookup` for a small right side, and shuffle for large, high-cardinality joins. Check result semantics and size limits before changing strategies.
+- ✅ **Handle reused named expressions deliberately** — `let` binds a name to a calculation, not a cached result; repeated references can recalculate it or return different results for nondeterministic expressions. For reused tabular expressions, consider `materialize()` or `as hint.materialized=true`; for a scalar that must be evaluated once, consider `toscalar()`.
+- ✅ **Benchmark materialization** — push shared filters and required projections inside `materialize()` without changing results. It uses a shared, limited in-memory cache and can increase memory use or fail when the cache is exhausted. It lasts only for the query; it is not a persistent materialized view.
+
+For example, reuse a filtered subset in two aggregations:
+
+```kusto
+let RecentEvents = materialize(
+    Events
+    | where Timestamp >= ago(1d)
+    | project EventType, Region
+);
+union
+    (RecentEvents | summarize EventCount = count() by EventType),
+    (RecentEvents | summarize EventCount = count() by Region)
+```
+
+Replace the example table and columns with your own schema, and compare performance with and without `materialize()`.
+
 ### OneLake availability
 - ✅ **Turn on OneLake availability** for KQL data that BI or other engines need, so Power BI uses **Direct Lake** on the Delta copy — no import, no DirectQuery.
 - ✅ **Align retention expectations**: the KQL retention policy also governs the OneLake copy; data removed at end of retention is removed from OneLake too.
@@ -92,6 +115,7 @@ RTI is a first-class citizen of OneLake, not a side silo:
 - 🚫 **Dashboards-as-alerting** — humans watching a dashboard is not monitoring; use Activator rules for conditions that need a response.
 - 🚫 **Unmanaged Activator sprawl** — rules created from many experiences can become invisible operational debt; review status, ownership, and activity centrally.
 - 🚫 **Unfiltered capacity operation alerts** — per-operation capacity events can create alert storms; aggregate or filter before notifying people or triggering automation.
+- 🚫 **Assuming `let` caches its result** — repeated references may reevaluate costly or nondeterministic expressions. Materialize selectively when reuse or consistent results justify it.
 
 ## References
 
@@ -105,6 +129,9 @@ RTI is a first-class citizen of OneLake, not a side silo:
 - [Mirrored database change feed source](https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/add-source-mirrored-database-change-feed)
 - [Eventhouse overview](https://learn.microsoft.com/en-us/fabric/real-time-intelligence/eventhouse)
 - [Create a KQL database](https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database)
+- [KQL query best practices](https://learn.microsoft.com/en-us/kusto/query/best-practices?view=microsoft-fabric)
+- [Optimize named expressions](https://learn.microsoft.com/en-us/kusto/query/named-expressions?view=microsoft-fabric)
+- [`materialize()` function](https://learn.microsoft.com/en-us/kusto/query/materialize-function?view=microsoft-fabric)
 - [Turn on OneLake availability for an eventhouse](https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-house-onelake-availability)
 - [Data retention & caching policies](https://learn.microsoft.com/en-us/fabric/real-time-intelligence/data-policies)
 - [Materialized views](https://learn.microsoft.com/en-us/fabric/real-time-intelligence/materialized-view)

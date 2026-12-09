@@ -9,12 +9,15 @@ Curated links to tools, accelerators, and scripts from the [Microsoft Fabric Too
 | **Microsoft Fabric CLI** | File-system-inspired CLI for navigating, scripting, automating, and operating Fabric workspaces, items, OneLake files, tables, jobs, and APIs | [GitHub](https://github.com/microsoft/fabric-cli) · [Docs](https://microsoft.github.io/fabric-cli/) |
 | **Fabric Jumpstart** | Deployable reference implementations and guided scenarios for hands-on Fabric demos, workshops, and proof-of-concept starts | [Site](https://jumpstart.fabric.microsoft.com/) · [Repository reference](../solutions/fabric-other/repos/fabric-jumpstart.md) |
 | **Semantic Link Labs** | Notebook-based utilities for semantic models, reports, Direct Lake migration, capacities, lakehouses, and Fabric automation | [GitHub](https://github.com/microsoft/semantic-link-labs) · [DeepWiki](https://deepwiki.com/microsoft/semantic-link-labs/1-overview) |
+| **IQ Radar** | Explore Microsoft IQ capabilities, maturity status, prerequisites, and sources; verify current availability and requirements against Microsoft Learn | [Site](https://microsoftgbb.github.io/iq-radar/) |
 
 ## Monitoring
 
 | Tool | Description | Link |
 |------|-------------|------|
-| **Fabric Unified Admin Monitoring (FUAM)** | Comprehensive admin monitoring solution | [GitHub](https://github.com/microsoft/fabric-toolbox/tree/main/monitoring/fabric-unified-admin-monitoring) |
+| **Fabric Unified Admin Monitoring (FUAM)** | Admin monitoring accelerator; not an officially supported service | [GitHub](https://github.com/microsoft/fabric-toolbox/tree/main/monitoring/fabric-unified-admin-monitoring) |
+| **Fabric Cost Analysis** | Cost, reservation, and quota monitoring accelerator; not an officially supported service | [GitHub](https://github.com/microsoft/fabric-toolbox/tree/main/monitoring/fabric-cost-analysis) |
+| **Fabric Platform Monitoring** | Modular Real-Time Intelligence monitoring for capacity, gateway, activity, and inventory events; check preview dependencies and deployment prerequisites | [GitHub](https://github.com/microsoft/fabric-toolbox/tree/main/monitoring/fabric-platform-monitoring) |
 | **Workspace Monitoring Dashboards** | Report templates for workspace-level monitoring | [GitHub](https://github.com/microsoft/fabric-toolbox/tree/main/monitoring/workspace-monitoring-dashboards) |
 | **Fabric Capacity Metrics App** | Built-in app for monitoring CU consumption | [Docs](https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app) |
 
@@ -41,6 +44,9 @@ Curated links to tools, accelerators, and scripts from the [Microsoft Fabric Too
 |------|-------------|------|
 | **Power BI to Fabric DW Modernization** | Migrate Power BI datamarts to Fabric DW | [GitHub](https://github.com/microsoft/fabric-toolbox/tree/main/accelerators/power-bi-to-fabric-data-warehouse-modernization) |
 | **Gen2 Dedicated Pool to Fabric DW** | Table copy from Gen2 to Fabric | [GitHub](https://github.com/microsoft/fabric-toolbox/tree/main/tools/Gen2toFabricDW) |
+| **Fabric Assessment Tool** | Inventory Synapse or Databricks assets for migration planning; review permissions and optional source changes before running | [GitHub](https://github.com/microsoft/fabric-toolbox/tree/main/tools/fabric-assessment-tool) |
+| **Data Factory Migration Assistant** | Assess and migrate Azure Data Factory or Synapse pipelines to Fabric; validate compatibility and deployed results | [GitHub](https://github.com/microsoft/fabric-toolbox/tree/main/tools/FabricDataFactoryMigrationAssistant) |
+| **Power Query ADBC Advisor** | Read-only first-pass scan for ODBC-to-ADBC migration impact; review connector coverage and telemetry before use | [GitHub](https://github.com/microsoft/fabric-toolbox/tree/main/accelerators/pq-adbc-advisor) |
 | **ADF to Fabric Data Factory** | Migration planning guide | [Docs](https://learn.microsoft.com/en-us/fabric/data-factory/migrate-planning-azure-data-factory) |
 
 ## Real-Time Intelligence
@@ -75,6 +81,7 @@ Curated links to tools, accelerators, and scripts from the [Microsoft Fabric Too
 | **Refresh Tables in SQL Endpoint** | Notebook for manual table refresh | [GitHub](https://github.com/microsoft/fabric-toolbox/tree/main/samples/notebook-refresh-tables-in-sql-endpoint) |
 | **Workspace Size** | Calculate workspace storage consumption | [GitHub](https://github.com/microsoft/fabric-toolbox/tree/main/samples/notebook-workspace-size) |
 | **Open Mirroring** | Mirroring implementation samples | [GitHub](https://github.com/microsoft/fabric-toolbox/tree/main/samples/open-mirroring) |
+| **Warehouse scalar UDF lab** | Educational T-SQL scalar function examples; validate applicability and performance before production use | [GitHub](https://github.com/microsoft/fabric-toolbox/tree/main/samples/fabric-dw-scalar-udf) |
 
 ## AI & Copilot Skills
 

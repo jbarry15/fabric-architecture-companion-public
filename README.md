@@ -65,7 +65,7 @@ Guidance for Fabric pricing, consumption forecasting, capacity reservations, and
 Guidance for Fabric quota management, CU sizing, capacity operations, and regional capacity planning.
 
 ### 📊 Reference Architectures
-Side-by-side comparison matrix: Gold Standard ✅ vs. Silver/Transitional ⚖️ vs. Anti-Pattern 🚫 across 13 architecture dimensions. Also includes the **OneLake Architectural Guidance Framework** (strategic initiatives → proven patterns → foundational capabilities) and a Fabric data-store decision guide.
+Side-by-side comparison matrix: Gold Standard ✅ vs. Silver/Transitional ⚖️ vs. Anti-Pattern 🚫 across 13 architecture dimensions. Also includes the **OneLake Architectural Guidance Framework**, a Fabric data-store decision guide, and [Secure Federated Access](reference-architectures/secure-federated-access.md) for domain-owned data products.
 
 ### Solutions (20 entries)
 [Public-source workshops, demos, guides, and reference implementations](solutions/README.md), organized into 12 workload and cross-cutting categories. Repository-reference cards live in each workload's `repos/` folder; original scenario and decision guides stay at the workload root. Each card covers the scenario, recommended approach, prerequisites, and limitations; implementation assets stay in their public upstream repositories. Categories without solution cards contain starter guidance only.
@@ -121,6 +121,7 @@ Side-by-side comparison matrix: Gold Standard ✅ vs. Silver/Transitional ⚖️
 │   ├── deployment-patterns.md
 │   ├── end-to-end-medallion.md
 │   ├── onelake-decision-framework.md
+│   ├── secure-federated-access.md
 │   └── fabric-data-store-decision-guide.md
 ├── solutions/               # Public-source scenarios, grouped by workload
 │   ├── README.md
