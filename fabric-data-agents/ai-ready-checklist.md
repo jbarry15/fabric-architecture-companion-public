@@ -58,6 +58,7 @@ For Power BI semantic model sources, put semantic-model-specific AI configuratio
 - [ ] It stays within the current source limits and avoids broad "answer anything" scope.
 - [ ] Agent-level instructions handle source routing, tone, fallback behavior, and cross-source terminology.
 - [ ] Source-specific instructions explain dataset-specific terms and query hints where supported.
+- [ ] For SQL sources using the preview runtime, schema object descriptions and topic-based instructions are evaluated where useful; rules needed for every query remain in data source instructions.
 - [ ] Unsupported use cases are named explicitly so users know when not to rely on the agent.
 
 ## Security and governance

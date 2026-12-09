@@ -146,6 +146,13 @@ These apply to the **agent** (cross-source routing, scope, terminology), distinc
 
 Semantic models are the exception: data source instructions and descriptions aren't supported for semantic model sources. Put semantic-model-specific guidance in Prep for AI.
 
+### SQL source configuration (preview)
+
+For SQL data sources on the **preview runtime**, evaluate these features with representative questions before adopting them:
+
+- **[Schema object descriptions](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-schema-object-descriptions)** add business context for tables, columns, and other schema elements. Available descriptions are inherited from the source; an agent-specific edit doesn't change the source and stops further inherited updates for that object.
+- **[Topics](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-topics)** organize large instructions by subject so NL2SQL receives relevant sections. Keep rules needed for every query in data source instructions, and test alternate phrasings and questions spanning multiple topics.
+
 ## Security & governance
 
 Data agents inherit — never bypass — your existing controls:

@@ -24,6 +24,8 @@ Allowing Delta tables to accumulate many tiny files instead of letting Fabric ma
 
 ## What to do instead
 
+For supported Lakehouse tables, use the following practices. Dataflow Gen2 incremental-refresh Lakehouse destinations don't support `OPTIMIZE` or `REORG TABLE`; Warehouse and Eventhouse manage their own layouts.
+
 1. **Use adaptive target file size** — Let Fabric choose healthy file sizes as tables grow; override only for specific tuning scenarios
 2. **Run `OPTIMIZE` regularly** — Compact small files after large ingestion or transformation jobs
 3. **Enable auto compaction / optimize write selectively** — Prevent small files at write time for partitioned tables, frequent inserts, and MERGE/UPDATE/DELETE-heavy workloads
@@ -41,7 +43,7 @@ Allowing Delta tables to accumulate many tiny files instead of letting Fabric ma
 | F64/FT1/P1-F256/P3 | 5,000 | 5,000 |
 | F512/P4 and above | 10,000 | 10,000 |
 
-> When file count exceeds the guardrail, Direct Lake on OneLake refresh fails and the model can't be queried until optimized. Direct Lake on SQL falls back to DirectQuery only when fallback is enabled.
+> When file count exceeds the guardrail, Direct Lake on OneLake refresh fails and the model can't be queried until the issue is resolved. Direct Lake on SQL falls back to DirectQuery only when fallback is enabled.
 
 ## Example fix
 
@@ -58,6 +60,7 @@ VACUUM gold.fact_sales RETAIN 168 HOURS;
 - [Data engineering best practices](../best-practices/data-engineering.md)
 - [Direct Lake best practices](../best-practices/direct-lake.md)
 - [Cross-workload table maintenance](https://learn.microsoft.com/en-us/fabric/fundamentals/table-maintenance-optimization)
+- [Dataflow Gen2 incremental refresh limitations](https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-incremental-refresh#lakehouse-support-comes-with-additional-caveats)
 - [Delta table optimization](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-table-maintenance)
 - [Tune file size](https://learn.microsoft.com/en-us/fabric/data-engineering/tune-file-size)
 - [V-Order optimization](https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order)

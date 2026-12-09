@@ -73,17 +73,19 @@ The diagram above shows a typical architecture for workloads running on Microsof
 
 | Practice | Implementation |
 |----------|---------------|
-| Git integration | All artifacts in source control |
-| Deployment pipelines | Dev → Test → Prod promotion with gates |
+| Git integration | Supported items in source control; alternative versioning controls for unsupported items |
+| Deployment pipelines | Dev → Test → Prod promotion with gates for supported items; alternative deployment controls for unsupported items |
 | Automated testing | Data quality checks, report validation |
 | Progressive rollouts | Canary/ring deployment for major changes |
 | Monitoring & alerting | Pipeline failures, refresh failures, CU spikes |
 | Incident response | Runbooks for common failure scenarios |
 
 **Key questions:**
-- Are all artifacts under version control?
+- Are supported items under version control, with alternatives documented for unsupported items?
 - Is there a documented deployment process?
 - Do you have runbooks for the top 5 failure scenarios?
+
+Check [Git integration](https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration#supported-items) and [deployment pipeline](https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines#supported-items) support separately for each item type.
 
 ### 5. Performance Efficiency
 

@@ -60,8 +60,8 @@ An *ontology* is a shared, machine-understandable vocabulary of your business �
 
 - A **catalog of concepts** (Product, Order, Plant, Sensor, Route) defined once and reused everywhere
 - **Data bindings** linking those concepts to actual OneLake sources
-- A **graph representation** for navigation, lineage, and reasoning
-- A **query surface** to ask questions about concepts (not tables), including federated queries across sources
+- An optional **materialized graph** for relationship-heavy analysis
+- Shared context for supported experiences that query bound data sources
 
 ### Core modeling concepts
 
@@ -74,11 +74,15 @@ An *ontology* is a shared, machine-understandable vocabulary of your business �
 
 ### Your data in the ontology
 
-- **Data binding** — connects entity types, properties, and relationships to concrete data in OneLake (lakehouse tables, eventhouse streams, and Power BI semantic models). Bindings describe data types, identity keys, and column/key mappings, and enforce schema-evolution rules, quality checks, and provenance. See [Bind data to an ontology](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-bind-data).
-- **Ontology graph** — a queryable instance graph built from bindings and relationships (nodes = instances, edges = links with metadata and lineage). Requires **Graph in Microsoft Fabric** to be enabled at the tenant level ([Graph overview](https://learn.microsoft.com/en-us/fabric/graph/overview)).
-- **Querying** — ask business-level questions using ontology terminology. The layer routes to the most efficient engine (for example GQL for Graph, KQL for Eventhouse) and includes **NL2Ontology** to convert natural language into structured queries that respect published definitions.
+- **Data binding** — maps entity types, properties, and relationships to supported sources, including lakehouse tables, eventhouses, and Power BI semantic models. Validate source data quality and review bindings when schemas change. See [Bind data to an ontology](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-bind-data).
+- **Ontology graph** — an optional [materialized graph](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-graph) projects selected eligible entities and relationships into nodes and edges for relationship-heavy queries. Materialization isn't required for the ontology to work.
+- **Querying** — supported agent and dashboard experiences use ontology definitions and bindings as context while querying the appropriate underlying sources; use graph execution when relationship traversal warrants it.
 
-> **Refresh caveat:** Upstream changes (such as new rows) require a **manual graph refresh** before they're visible in the ontology item. Plan a refresh cadence.
+> **Refresh caveat:** If you materialize a graph, refresh it manually or on a schedule to load changed source rows. Some ontology experiences query bound sources without graph materialization; validate freshness for each consumption path.
+
+### Migrating the old ontology experience
+
+The old ontology experience retires on **January 31, 2027**. Use the in-product migration action to create a separate item in the new experience, review its copied definitions and bindings, reconnect downstream consumers, and recreate rules and Activator alerts where needed. See [migration guidance](https://learn.microsoft.com/en-us/fabric/iq/ontology/overview#migrate-from-old-experience).
 
 ## Ontology vs. Power BI semantic model
 
@@ -88,7 +92,7 @@ They are complementary, not competing. You can **generate or align an ontology d
 |-----------|-------------------------|--------------------|
 | Primary purpose | Curated analytics (measures, hierarchies) | Cross-domain shared business vocabulary |
 | Shape | Star schema (facts + dimensions) | Entities + properties + relationships (graph) |
-| Query style | DAX / NL2DAX | NL2Ontology, GQL/KQL routing, federated |
+| Query style | DAX / NL2DAX | Supported agents and dashboards query bound sources; optional graph traversal |
 | Best for | BI reporting, single-domain analytics | Reasoning across processes/domains, agent grounding |
 | Consumers | Power BI, data agents | Fabric data agents, Real-Time Intelligence, external tools (MCP) |
 
@@ -104,9 +108,9 @@ They are complementary, not competing. You can **generate or align an ontology d
 
 - ✅ **Define concepts once, bind many.** Model enterprise concepts (Customer, Shipment, Breach) at the entity level and bind them across all relevant OneLake sources — don't redefine per report or per agent.
 - ✅ **Generate from existing semantic models** where one exists, so terminology and KPIs stay aligned across BI and agents.
-- ✅ **Enforce quality at the binding layer** (nullability, ranges, uniqueness, provenance) so agents consume governed business objects, not raw rows.
+- ✅ **Validate source quality and bindings** (including nullability, ranges, uniqueness, and provenance) so agents consume trusted business data.
 - ✅ **Model relationships explicitly** with correct cardinality — this is what lets agents answer cross-domain questions without hand-written joins.
-- ✅ **Establish a refresh cadence** for the ontology graph so agents don't reason over stale instances.
+- ✅ **Establish a refresh cadence** for any materialized ontology graph and validate the freshness of each agent's actual query path.
 - ✅ **Expose the ontology to agents as a shared layer**, then let Fabric data agents route to it alongside lakehouse/warehouse/KQL sources.
 - ✅ **Reuse ontology-grounded agents across surfaces** — publish focused data agents and expose them through Copilot Studio, MCP clients, Foundry agents, or custom apps instead of rebuilding the same business context per channel.
 - ✅ **Govern like any data product** — ownership, lineage, and access policies per the [governance best practices](../best-practices/governance.md).
@@ -142,6 +146,7 @@ Ontologies and semantic models are the middle of a four-stage journey. Fabric IQ
 - [What is Fabric IQ?](https://learn.microsoft.com/en-us/fabric/iq/overview)
 - [What is Ontology (preview)?](https://learn.microsoft.com/en-us/fabric/iq/ontology/overview)
 - [Bind data to an ontology](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-bind-data)
+- [Materialize and refresh an ontology graph](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-graph)
 - [Graph in Microsoft Fabric overview](https://learn.microsoft.com/en-us/fabric/graph/overview)
 - [OneLake overview](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview)
 - [Fabric data agent concept](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent)
