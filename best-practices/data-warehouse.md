@@ -13,7 +13,7 @@ The workload exposes **two items** — both built on the same SQL engine over On
 | Item | Read/write | Use when |
 |------|-----------|----------|
 | **[Warehouse](https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing)** | Full DDL + DML (T-SQL writes, multi-table transactions) | You need to load, transform, and serve with full transactional SQL |
-| **[SQL analytics endpoint](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint)** | Read-only T-SQL | You want to query a Lakehouse (or SQL database) over its Delta tables without moving data |
+| **[SQL analytics endpoint](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint)** | Read-only access to persisted table data; supports SQL objects such as stored procedures | You want to query a Lakehouse (or SQL database) over its Delta tables without moving data |
 
 Every Lakehouse, Warehouse, and SQL database **auto-provisions a SQL analytics endpoint**, so T-SQL is a consistent query surface across the estate.
 
@@ -58,6 +58,12 @@ Both are enterprise-scale, open-format, and share the same T-SQL engine — choo
 - ✅ **Let the engine tune itself** — autonomous workload management means [no manual knobs](https://learn.microsoft.com/en-us/fabric/data-warehouse/workload-management); keep [statistics](https://learn.microsoft.com/en-us/fabric/data-warehouse/statistics) healthy and follow the [performance guidelines](https://learn.microsoft.com/en-us/fabric/data-warehouse/guidelines-warehouse-performance).
 - ✅ **Track GPU-accelerated query execution as a performance accelerator** — announced GPU acceleration for Fabric Warehouse targets eligible analytical SQL workloads without query rewrites, but treat it as preview/early-access until your tenant has validated support and workload fit.
 
+### Stored procedures
+- ✅ **Use procedures for reusable SQL operations**, such as validated queries or transformations called by pipelines and applications. Procedures are supported in both Warehouse and the SQL analytics endpoint, but endpoint procedures cannot create or modify persisted tables or their data.
+- ✅ **Make atomic changes explicit** — a procedure call is not automatically atomic. In Warehouse, use explicit transactions for changes that must succeed or fail together, and handle errors with `TRY...CATCH` and `THROW`. `SET XACT_ABORT` is not supported.
+- ✅ **Secure and deploy procedures deliberately** — use schema-qualified names, parameterize values, grant `EXECUTE` at the object level where appropriate, and version definitions with other SQL artifacts. Validate access to referenced objects, especially with dynamic SQL or broken ownership chains. SQL permissions do not secure other access paths to Lakehouse data.
+- ✅ **Validate SQL compatibility and performance** — procedures do not automatically improve query performance; check the supported options and T-SQL surface before migrating SQL Server procedures.
+
 ### Governance & lifecycle
 - ✅ **Secure with the SQL engine + OneLake** — object/column/row-level security, and align to the repo [security best practices](../security/best-practices.md). See [warehouse security](https://learn.microsoft.com/en-us/fabric/data-warehouse/security).
 - ✅ **Put the Warehouse under source control** — [Git integration](https://learn.microsoft.com/en-us/fabric/data-warehouse/source-control) + deployment pipelines to promote Dev → Test → Prod. See [CI/CD deployment](ci-cd-deployment.md).
@@ -92,6 +98,7 @@ SSMS Agent Mode, SQL Projects, Schema Compare, SQL Formatter, and Fabric Warehou
 - [Ingest data with COPY INTO / Dataflows](https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data)
 - [Ingest data using pipelines](https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-pipelines)
 - [Query the Warehouse / SQL analytics endpoint](https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse)
+- [Stored procedures in Fabric Warehouse and SQL analytics endpoint](https://learn.microsoft.com/en-us/fabric/data-warehouse/develop-procedures)
 - [SQL analytics endpoint of the Lakehouse](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint)
 - [Tables in the Warehouse](https://learn.microsoft.com/en-us/fabric/data-warehouse/tables)
 - [Data modeling & relationships](https://learn.microsoft.com/en-us/fabric/data-warehouse/data-modeling-defining-relationships)

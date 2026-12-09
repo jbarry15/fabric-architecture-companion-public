@@ -82,7 +82,7 @@ Tenant A (Production)                    Tenant B (Development/ISV)
 - ✅ Maximum isolation (identity, network, data)
 - ✅ Separate admin boundaries
 - ✅ Required for ISV multi-tenancy or strict regulatory separation
-- ❌ No cross-tenant OneLake shortcuts
+- ⚠️ Cross-tenant OneLake shortcuts require delegated authentication and an identity in the producer tenant; validate access and sharing boundaries.
 - ❌ Complex identity and data sharing between tenants
 - ❌ Highest operational overhead
 - **Use for:** ISVs, M&A scenarios, government/defense, strict data sovereignty requirements
@@ -105,6 +105,8 @@ Domains are logical groupings that organize workspaces by business unit:
 - Appear in **OneLake catalog** for discovery
 - Support **domain-level settings** that override tenant defaults
 - Align with **Medallion layers** or **business units** (or both)
+
+For domain-owned data products with centralized guardrails and selective network isolation, see [Secure Federated Access](secure-federated-access.md). Domains organize governance; they do not themselves grant or restrict data access.
 
 ## Common patterns shared across all deployments
 
@@ -134,3 +136,4 @@ Regardless of which pattern you choose:
 - [Fabric workspace roles](https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces)
 - [Deployment pipelines](https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines)
 - [OneLake catalog](https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview)
+- [OneLake shortcut security and authentication](https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcut-security)

@@ -117,10 +117,10 @@ Shortcuts now support inline transformations:
 
 | Scenario | Authorization behavior |
 |----------|----------------------|
-| Internal shortcut, Spark/SQL User Identity mode | Calling user's identity authorizes access to target |
-| Internal shortcut, Direct Lake on SQL or delegated T-SQL | Item owner's identity is used (not calling user) |
-| External shortcut (ADLS, S3, GCS) | Cloud connection credentials authorize access |
-| Cross-workspace | User must have permissions in both source workspace and target |
+| Same-tenant internal shortcut, passthrough with Spark/SQL User Identity mode | Calling user's identity is evaluated at the target; access also depends on permissions at the shortcut path |
+| Internal shortcut, Direct Lake on SQL or delegated T-SQL with passthrough | Item owner's identity accesses the target; OneLake security roles filter what the caller can see |
+| Delegated OneLake shortcut, including cross-tenant | Configured connection identity accesses the target; the caller's access is constrained by permissions on the shortcut path and the identity's target access |
+| External shortcut (ADLS, S3, GCS) | Cloud connection credentials authorize target access; OneLake security controls caller access through the shortcut |
 
 **Best practices for shortcut security**:
 - Choose the engine path deliberately: Direct Lake on OneLake enforces OneLake access directly, while Direct Lake on SQL/delegated T-SQL can use the item owner's identity to reach the target and then apply OneLake roles
