@@ -4,7 +4,7 @@ Based on [Data Warehouse in Fabric](https://learn.microsoft.com/en-us/fabric/dat
 
 ## Overview
 
-**Fabric Data Warehouse** is an **enterprise-scale relational warehouse on a data-lake foundation** — a "lake warehouse." It's developed primarily in **T-SQL**, offers **full multi-table ACID transactions** (DDL + DML, stored procedures, views, functions), and — like all Fabric data — stores everything as **open Delta/Parquet in OneLake**. Storage and compute are separated, so it scales near-instantly with autonomous, "no-knobs" workload management.
+**Fabric Data Warehouse** is an **enterprise-scale relational warehouse on a data-lake foundation** — a "lake warehouse." It's developed primarily in **T-SQL**, supports **multi-table ACID transactions** for supported operations, and — like all Fabric data — stores everything as **open Delta/Parquet in OneLake**. Storage and compute are separated, so it scales near-instantly with autonomous, "no-knobs" workload management.
 
 It's the right home for the **curated, governed serving layer**: star/snowflake schemas, corporate data marts, and semantic models for BI.
 
@@ -12,7 +12,7 @@ The workload exposes **two items** — both built on the same SQL engine over On
 
 | Item | Read/write | Use when |
 |------|-----------|----------|
-| **[Warehouse](https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing)** | Full DDL + DML (T-SQL writes, multi-table transactions) | You need to load, transform, and serve with full transactional SQL |
+| **[Warehouse](https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing)** | Supported DDL + DML (T-SQL writes, multi-table transactions) | You need to load, transform, and serve with transactional SQL |
 | **[SQL analytics endpoint](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint)** | Read-only access to persisted table data; supports SQL objects such as stored procedures | You want to query a Lakehouse (or SQL database) over its Delta tables without moving data |
 
 Every Lakehouse, Warehouse, and SQL database **auto-provisions a SQL analytics endpoint**, so T-SQL is a consistent query surface across the estate.
@@ -37,7 +37,7 @@ Both are enterprise-scale, open-format, and share the same T-SQL engine — choo
 | Decision point | Warehouse | Lakehouse |
 |----------------|-----------|-----------|
 | **Primary dev tool** | T-SQL | Spark / notebooks |
-| **Multi-table transactions** | ✅ Yes (full DML) | ❌ No |
+| **Multi-table transactions** | ✅ Yes (supported DML and DDL) | ❌ No persisted-table writes through the SQL endpoint |
 | **Data types** | Structured / semi-structured | Any — structured + unstructured |
 | **Persona** | DBA, SQL data engineer, analyst | Data engineer, data scientist |
 | **Writes** | T-SQL, `COPY INTO`, pipelines, dataflows | Spark, then read-only via SQL endpoint |
@@ -57,6 +57,13 @@ Both are enterprise-scale, open-format, and share the same T-SQL engine — choo
 - ✅ **Transform with set-based T-SQL** and multi-table transactions rather than row-by-row logic.
 - ✅ **Let the engine tune itself** — autonomous workload management means [no manual knobs](https://learn.microsoft.com/en-us/fabric/data-warehouse/workload-management); keep [statistics](https://learn.microsoft.com/en-us/fabric/data-warehouse/statistics) healthy and follow the [performance guidelines](https://learn.microsoft.com/en-us/fabric/data-warehouse/guidelines-warehouse-performance).
 - ✅ **Track GPU-accelerated query execution as a performance accelerator** — announced GPU acceleration for Fabric Warehouse targets eligible analytical SQL workloads without query rewrites, but treat it as preview/early-access until your tenant has validated support and workload fit.
+
+### Transactions & concurrency
+- ✅ **Group related writes explicitly** — use `BEGIN TRAN`, `COMMIT`, and `ROLLBACK` for changes that must succeed or fail together. Supported table DDL can also run inside an explicit transaction; verify the [supported operations and limitations](https://learn.microsoft.com/en-us/fabric/data-warehouse/transactions). Transactions can span warehouses in the same workspace and read from a Lakehouse SQL analytics endpoint, which remains read-only for persisted tables.
+- ✅ **Design for snapshot isolation** — Warehouse enforces transaction-level snapshot isolation; attempts to change the isolation level don't change execution behavior. Readers and data writers generally don't block each other, but schema changes can block or be blocked by reads and writes.
+- ✅ **Prevent and handle write conflicts** — coordinate concurrent `UPDATE`, `DELETE`, `MERGE`, and `TRUNCATE` operations against the same table. Even changes to different rows can conflict; on documented transient conflict errors, retry the failed transaction with bounded backoff and an idempotent retry strategy.
+- ✅ **Keep transactions short** — schedule schema changes during low-activity windows and inspect `sys.dm_tran_locks` when investigating blocking. DDL inside a transaction can also block catalog queries.
+- ⚠️ **Plan for transaction limitations** — distributed, named, and marked transactions and savepoints aren't supported. If a transaction inserts into an empty table, reads it, and rolls back, automatically generated statistics can reflect uncommitted data; update affected statistics as documented.
 
 ### Stored procedures
 - ✅ **Use procedures for reusable SQL operations**, such as validated queries or transformations called by pipelines and applications. Procedures are supported in both Warehouse and the SQL analytics endpoint, but endpoint procedures cannot create or modify persisted tables or their data.
@@ -83,6 +90,7 @@ SSMS Agent Mode, SQL Projects, Schema Compare, SQL Formatter, and Fabric Warehou
 - 🚫 **Manual perf tuning / knob-twiddling** — the distributed engine self-optimizes; maintain statistics instead of hand-tuning distributions.
 - 🚫 **Editing production directly with no Git** — unversioned warehouses can't be reviewed or rolled back; use source control and deployment pipelines.
 - 🚫 **Treating Warehouse schema as portal-only state** — SQL objects should be represented in source-controlled project/schema artifacts when the team needs code review, schema compare, and repeatable deployment.
+- 🚫 **Assuming different rows eliminate write conflicts** — Warehouse detects applicable concurrent write conflicts at table level; coordinate writes and retry failed transactions safely.
 
 ## Related solutions
 
@@ -98,6 +106,8 @@ SSMS Agent Mode, SQL Projects, Schema Compare, SQL Formatter, and Fabric Warehou
 - [Ingest data with COPY INTO / Dataflows](https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data)
 - [Ingest data using pipelines](https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-pipelines)
 - [Query the Warehouse / SQL analytics endpoint](https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse)
+- [Transactions in Fabric Data Warehouse](https://learn.microsoft.com/en-us/fabric/data-warehouse/transactions)
+- [Troubleshoot query blocking](https://learn.microsoft.com/en-us/fabric/data-warehouse/troubleshoot-query-blocking)
 - [Stored procedures in Fabric Warehouse and SQL analytics endpoint](https://learn.microsoft.com/en-us/fabric/data-warehouse/develop-procedures)
 - [SQL analytics endpoint of the Lakehouse](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint)
 - [Tables in the Warehouse](https://learn.microsoft.com/en-us/fabric/data-warehouse/tables)
